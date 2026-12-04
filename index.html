@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapTable Pro Free Demo &mdash; Copy HTML Tables &amp; Clean CSVs to Excel Online</title>
+  <meta name="description" content="Free online demo of SnapTable Pro. Paste messy HTML tables or product lists from any website, clean prices, emails &amp; duplicates in 1 click, and export to Excel CSV, TSV, JSON, or Markdown. 100% private in your browser." />
+  <meta name="keywords" content="copy html table to excel, paste web table to csv, merge csv remove duplicates online, clean shopify csv locally, html table to json, free csv cleaner" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="SnapTable Pro &mdash; Messy Web Tables Snapped Clean for Excel" />
+  <meta property="og:description" content="Paste any web table or product list, clean columns in 1 click, remove duplicates, and export to Excel CSV, TSV, JSON, or Markdown. Runs 100% in your browser." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SnapTable Pro",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "description": "Browser-native tool that converts copied web tables, product grids, and messy CSV files into clean Excel CSV, TSV, JSON, or Markdown with 8 one-click cleaners and automatic deduplication.",
+    "offers": {
+      "@type": "Offer",
+      "price": "19",
+      "priceCurrency": "USD",
+      "url": "https://thongster214.gumroad.com/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I copy an HTML table from a website to Excel without broken formatting?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Highlight the table or product list on any webpage, press Ctrl+C, then press Ctrl+V directly inside SnapTable Pro. It automatically unpacks merged headers, preserves links, cleans formatting, and exports UTF-8 BOM CSV for Excel."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does SnapTable Pro upload my spreadsheets or require an AI API key?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. SnapTable Pro runs 100% locally in your browser with deterministic JavaScript logic. Zero files are uploaded to any server, and zero AI API keys or monthly subscriptions are required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between this Free Demo and SnapTable Pro?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This free online demo lets you test all parsers, cleaners, and deduplication with exports capped at 5 rows. The full SnapTable Pro download unlocks unlimited row exports and runs completely offline on your computer."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-orb orb-sapphire"></div>
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="ambient-orb orb-coral"></div>
+    <div class="ambient-orb orb-emerald"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sticky Liquid Glass Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand-group" aria-label="SnapTable Pro home">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 256 256" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#1D4ED8" d="M52 24 H216 L168 72 H72 V112 H128 L80 160 H36 A12 12 0 0 1 24 148 V52 A28 28 0 0 1 52 24 Z" />
+              <path fill="#0284C7" d="M204 232 H40 L88 184 H184 V144 H128 L176 96 H220 A12 12 0 0 1 232 108 V204 A28 28 0 0 1 204 232 Z" />
+            </svg>
+          </span>
+          <span class="brand-wordmark">SnapTable<span class="brand-pro">Pro</span></span>
+        </a>
+
+        <nav class="topbar-nav" aria-label="Primary navigation">
+          <a href="#how-it-works" class="nav-link">How It Works</a>
+          <a href="#workspace" class="nav-link">Live Demo</a>
+          <a href="#features" class="nav-link">Capabilities</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button id="btn-open-recipes" class="btn btn-glass btn-recipes" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>Recipes</span>
+            <span id="recipes-count-badge" class="pill-count">0</span>
+          </button>
+          <a href="https://thongster214.gumroad.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-buy-nav">
+            <span>Get Full Pro</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Asymmetric Editorial Split Hero with Spatial Before/After Stage -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div class="hero-copy-col">
+          <h1 id="hero-heading" class="hero-title">
+            Messy web tables, <span class="hero-highlight">snapped clean</span> for Excel.
+          </h1>
+          <p class="hero-lead">
+            Copy any table or product list from a webpage, paste it below, strip messy formatting in one click, and export clean CSV, TSV, JSON, or Markdown.
+          </p>
+
+          <div class="hero-cta-row">
+            <button id="btn-hero-try-sample" class="btn btn-primary btn-hero" type="button">
+              <span>Open Live Workspace</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+            <button id="btn-hero-paste" class="btn btn-glass btn-hero" type="button">
+              <span>Paste Now</span>
+              <kbd class="kbd-hero">Ctrl+V</kbd>
+            </button>
+          </div>
+
+          <div class="hero-specs" aria-label="Core highlights">
+            <div class="spec-item">
+              <strong>8</strong>
+              <span>1-click cleaners</span>
+            </div>
+            <span class="spec-sep" aria-hidden="true"></span>
+            <div class="spec-item">
+              <strong>0</strong>
+              <span>duplicate rows</span>
+            </div>
+            <span class="spec-sep" aria-hidden="true"></span>
+            <div class="spec-item">
+              <strong>4</strong>
+              <span>export formats</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spatial Liquid Glass Before -> After Showcase -->
+        <div class="hero-visual-col" aria-hidden="true">
+          <div class="showcase-stage">
+            <!-- Back Card: Raw Messy Web Selection -->
+            <div class="showcase-card showcase-raw">
+              <div class="showcase-bar">
+                <span class="showcase-tag tag-coral">Copied from Webpage</span>
+                <span class="showcase-mono">text/html</span>
+              </div>
+              <div class="raw-lines">
+                <div class="raw-row">
+                  <span class="raw-code">&lt;div class="card"&gt;</span>
+                  <span class="raw-messy">"ErgoChair Pro" &bull; <b>$349.00 USD</b> &crarr;</span>
+                </div>
+                <div class="raw-row raw-row-dupe">
+                  <span class="raw-code">DUPLICATE</span>
+                  <span class="raw-messy">"ErgoChair Pro" &bull; $349.00 USD</span>
+                </div>
+                <div class="raw-row">
+                  <span class="raw-code">&lt;a href="/desk"&gt;</span>
+                  <span class="raw-messy">Standing Desk XL &mdash; USD $589.50</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Refraction Transform Pill -->
+            <div class="showcase-bridge">
+              <span class="bridge-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline>
+                </svg>
+                <span>Auto-Parsed &amp; Deduped</span>
+              </span>
+            </div>
+
+            <!-- Front Card: Crisp Structured Spreadsheet -->
+            <div class="showcase-card showcase-clean">
+              <div class="showcase-bar">
+                <span class="showcase-tag tag-emerald">Clean Spreadsheet</span>
+                <span class="showcase-formats">
+                  <i>CSV</i><i>TSV</i><i>JSON</i>
+                </span>
+              </div>
+              <table class="mini-sheet">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Link</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>ErgoChair Pro</td>
+                    <td class="num-cell">349.00</td>
+                    <td class="url-cell">shop.com/chair</td>
+                  </tr>
+                  <tr>
+                    <td>Standing Desk XL</td>
+                    <td class="num-cell">589.50</td>
+                    <td class="url-cell">shop.com/desk</td>
+                  </tr>
+                  <tr>
+                    <td>Monitor Light Bar</td>
+                    <td class="num-cell">64.40</td>
+                    <td class="url-cell">shop.com/light</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual 3-Step Usage Guide (Top of Page for Instant Clarity) -->
+    <section id="how-it-works" class="guide-section" aria-labelledby="how-heading">
+      <div class="section-container">
+        <div class="guide-header">
+          <h2 id="how-heading" class="section-title">Three steps from webpage to clean file</h2>
+          <span class="guide-caption">Works with copied web selections, HTML tables, product grids, CSV, TSV, and JSON.</span>
+        </div>
+
+        <div class="guide-grid">
+          <!-- Step 1 Card with Visual Preview -->
+          <article class="guide-card guide-card-blue">
+            <div class="guide-visual" aria-hidden="true">
+              <div class="gvis-chip-row">
+                <span class="gvis-key">Ctrl + C</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+                <span class="gvis-key gvis-key-active">Ctrl + V</span>
+              </div>
+              <div class="gvis-files">
+                <span>.html</span><span>.csv</span><span>.tsv</span><span>.json</span>
+              </div>
+            </div>
+            <div class="guide-body">
+              <span class="guide-num num-blue">1</span>
+              <div>
+                <h3>Paste or drop files</h3>
+                <p>Copy a table or product list on any site and press <kbd>Ctrl+V</kbd>, or drop multiple files at once.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Step 2 Card with Visual Preview -->
+          <article class="guide-card guide-card-teal">
+            <div class="guide-visual" aria-hidden="true">
+              <div class="gvis-transform">
+                <span class="gvis-dirty">"$1,299 USD"</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+                <span class="gvis-clean">1299.00</span>
+              </div>
+              <div class="gvis-subpill">2 duplicate rows skipped</div>
+            </div>
+            <div class="guide-body">
+              <span class="guide-num num-teal">2</span>
+              <div>
+                <h3>Clean &amp; merge pages</h3>
+                <p>Extract numbers, emails, or URLs in 1 click, rename columns, and append Page 2 without dupes.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Step 3 Card with Visual Preview -->
+          <article class="guide-card guide-card-coral">
+            <div class="guide-visual" aria-hidden="true">
+              <div class="gvis-exports">
+                <span class="exp-pill exp-csv">Excel CSV</span>
+                <span class="exp-pill exp-tsv">Copy TSV</span>
+                <span class="exp-pill exp-json">JSON</span>
+                <span class="exp-pill exp-md">MD</span>
+              </div>
+            </div>
+            <div class="guide-body">
+              <span class="guide-num num-coral">3</span>
+              <div>
+                <h3>Export in one click</h3>
+                <p>Download UTF-8 Excel CSV, copy TSV straight into Notion or Sheets, or save JSON &amp; Markdown.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embedded Interactive Workspace -->
+    <main id="workspace" class="workspace-section" aria-labelledby="workspace-heading">
+      <div class="workspace-container">
+        <div class="workspace-bezel">
+          <!-- Workspace Header Bar inside Tinted Glass Bezel -->
+          <div class="bezel-header">
+            <div class="bezel-title-group">
+              <h2 id="workspace-heading" class="workspace-title">Interactive Studio</h2>
+              <span class="demo-cap-pill">Free Demo &middot; 5-row export</span>
+              <span class="bezel-hint">Press <kbd>Ctrl+V</kbd> anytime to test with your own data</span>
+            </div>
+            <div class="bezel-controls">
+              <div class="mode-toggle" role="group" aria-label="Import Mode">
+                <button id="mode-replace" class="mode-btn active" type="button" data-mode="replace" title="Replace the current table with newly pasted or dropped data">
+                  Replace Table
+                </button>
+                <button id="mode-append" class="mode-btn" type="button" data-mode="append" title="Merge new rows into the current table and automatically skip duplicates">
+                  Append &amp; Dedupe
+                </button>
+              </div>
+              <button id="btn-toggle-input-hub" class="btn btn-glass btn-sm" type="button" aria-expanded="true" aria-controls="input-hub-body">
+                Collapse Input
+              </button>
+            </div>
+          </div>
+
+          <!-- Input Hub Panel -->
+          <section class="glass-panel input-hub" aria-label="Add Data">
+            <div id="input-hub-body" class="input-hub-body">
+              <div class="input-grid">
+                <!-- Smart Paste Zone -->
+                <div class="input-pane">
+                  <div id="paste-zone" class="paste-zone" tabindex="0" role="region" aria-label="Smart Paste Zone. Press Ctrl+V or Cmd+V to paste.">
+                    <div class="zone-icon zone-icon-blue" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                      </svg>
+                    </div>
+                    <div class="zone-copy">
+                      <div class="zone-title">
+                        <span>Paste from webpage</span>
+                        <kbd>Ctrl+V</kbd>
+                      </div>
+                      <p class="zone-desc">Preserves tables, product cards, links &amp; prices</p>
+                    </div>
+                    <div class="zone-actions">
+                      <button id="btn-toggle-raw" class="btn btn-secondary btn-sm" type="button" aria-expanded="false" aria-controls="raw-paste-panel">
+                        Raw Input
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Optional Raw Textarea Toggle -->
+                  <div id="raw-paste-panel" class="raw-paste-panel hidden">
+                    <label for="raw-paste-input" class="sr-only">Paste raw HTML, CSV, TSV, or JSON</label>
+                    <textarea
+                      id="raw-paste-input"
+                      class="raw-textarea"
+                      rows="4"
+                      placeholder="Paste raw HTML (&lt;table&gt; or cards), CSV, TSV, or JSON array..."
+                      spellcheck="false"
+                    ></textarea>
+                    <div class="raw-actions">
+                      <button id="btn-parse-raw" class="btn btn-primary btn-sm" type="button">Parse Input</button>
+                      <button id="btn-clear-raw" class="btn btn-ghost btn-sm" type="button">Clear</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Drag & Drop Multi-File Upload -->
+                <div class="input-pane">
+                  <div id="drop-zone" class="drop-zone" role="region" aria-label="Drag and drop files here">
+                    <div class="zone-icon zone-icon-teal" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                      </svg>
+                    </div>
+                    <div class="zone-copy">
+                      <div class="zone-title">
+                        <span>Drop local files</span>
+                        <span class="zone-tag">Multi-File Merge</span>
+                      </div>
+                      <p class="zone-desc">Supports <code>.csv</code>, <code>.tsv</code>, <code>.html</code>, and <code>.json</code></p>
+                    </div>
+                    <div class="zone-actions">
+                      <input
+                        id="file-input"
+                        type="file"
+                        multiple
+                        accept=".html,.htm,.csv,.tsv,.json,text/html,text/csv,text/tab-separated-values,application/json"
+                        class="hidden"
+                      />
+                      <button id="btn-browse-files" class="btn btn-secondary btn-sm" type="button">Browse</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 1-Click Sample Datasets Bar -->
+              <div class="samples-bar" aria-label="Sample Datasets">
+                <span class="samples-label">Load Sample:</span>
+                <div class="samples-buttons">
+                  <button id="btn-sample-cards-p1" class="chip-btn chip-blue" type="button" title="Shortcut: press 1">
+                    <kbd class="kbd-inline">1</kbd>
+                    <span>Product Grid (P1)</span>
+                  </button>
+                  <button id="btn-sample-cards-p2" class="chip-btn chip-emerald" type="button" title="Shortcut: press 2">
+                    <kbd class="kbd-inline">2</kbd>
+                    <span>+ Append Page 2</span>
+                  </button>
+                  <button id="btn-sample-complex-table" class="chip-btn chip-amber" type="button" title="Shortcut: press 3">
+                    <kbd class="kbd-inline">3</kbd>
+                    <span>Merged HTML Table</span>
+                  </button>
+                  <button id="btn-sample-messy-csv" class="chip-btn chip-coral" type="button" title="Shortcut: press 4">
+                    <kbd class="kbd-inline">4</kbd>
+                    <span>Messy Supplier CSV</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Detected Blocks Bar -->
+          <section id="detected-blocks-bar" class="glass-panel detected-blocks-bar hidden" aria-label="Detected HTML Blocks">
+            <div class="blocks-bar-inner">
+              <div class="blocks-meta">
+                <span id="source-type-badge" class="source-badge">HTML</span>
+                <span class="blocks-label">Detected Tables &amp; Lists</span>
+              </div>
+              <div id="detected-blocks-list" class="blocks-chips" role="tablist" aria-label="Switch extracted block"></div>
+            </div>
+          </section>
+
+          <!-- Main Split Studio: Left Inspector + Right Data Sheet -->
+          <section class="workspace-grid" aria-label="Clean Columns and Export">
+            <!-- Left Inspector: Columns & Cleaners -->
+            <aside class="glass-panel sidebar-panel" aria-label="Columns and Cleaners">
+              <div class="sidebar-section">
+                <div class="sidebar-header">
+                  <div class="sidebar-title-wrap">
+                    <h3>Columns</h3>
+                    <span id="col-count-badge" class="mini-badge">0</span>
+                  </div>
+                  <div class="sidebar-mini-actions">
+                    <button id="btn-show-all-cols" class="link-btn" type="button" title="Make all columns visible">Show All</button>
+                    <span class="sep" aria-hidden="true">&middot;</span>
+                    <button id="btn-reset-col-names" class="link-btn" type="button" title="Reset column names to original headers">Reset</button>
+                  </div>
+                </div>
+                <div id="columns-list" class="columns-list">
+                  <div class="empty-mini">Load data above to inspect or rename columns.</div>
+                </div>
+              </div>
+
+              <div class="sidebar-divider"></div>
+
+              <div class="sidebar-section">
+                <div class="sidebar-header">
+                  <div class="sidebar-title-wrap">
+                    <h3>Column Cleaners</h3>
+                  </div>
+                  <button id="btn-undo" class="btn btn-ghost btn-xs undo-btn" type="button" disabled title="Undo last action (Ctrl+Z)">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 14 4 9 9 4"></polyline>
+                      <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+                    </svg>
+                    <span>Undo</span>
+                    <span id="undo-count" class="undo-count"></span>
+                  </button>
+                </div>
+
+                <div class="cleaner-target-row">
+                  <label for="cleaner-target-select" class="field-label">Selected Column</label>
+                  <select id="cleaner-target-select" class="select-input" disabled>
+                    <option value="">No column selected</option>
+                  </select>
+                </div>
+
+                <div class="cleaners-grid" role="group" aria-label="Column Cleaner Actions">
+                  <button class="cleaner-btn" type="button" data-cleaner="trimSpaces" disabled title="Trim edges and collapse repeated spaces">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h16"/></svg>
+                    <span>Trim Spaces</span>
+                  </button>
+                  <button class="cleaner-btn" type="button" data-cleaner="removeNewlines" disabled title="Replace line breaks inside cells with a single space">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>
+                    <span>No Newlines</span>
+                  </button>
+                  <button class="cleaner-btn" type="button" data-cleaner="extractNumber" disabled title="Extract normalized numeric value or price">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <span>Extract Price</span>
+                  </button>
+                  <button class="cleaner-btn" type="button" data-cleaner="extractEmail" disabled title="Extract email address from mixed text">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    <span>Extract Email</span>
+                  </button>
+                  <button class="cleaner-btn" type="button" data-cleaner="extractUrlDomain" disabled title="Extract URL from text; click again on URLs to extract clean domain">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    <span>URL / Domain</span>
+                  </button>
+                  <button class="cleaner-btn" type="button" data-cleaner="splitTextLink" disabled title="Split 'Label | https://...' cells into separate text and link columns">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+                    <span>Split Link</span>
+                  </button>
+                  <button class="cleaner-btn cleaner-btn-wide" type="button" data-cleaner="roundPrice99" disabled title="Round numeric prices to .99 psychological pricing">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>Round Price to .99</span>
+                  </button>
+                </div>
+
+                <!-- Inline Add Prefix / Suffix -->
+                <div class="affix-box">
+                  <div class="field-label">Add Prefix / Suffix</div>
+                  <div class="affix-row">
+                    <input id="input-prefix" class="text-input text-input-sm" type="text" placeholder="SKU-" disabled />
+                    <input id="input-suffix" class="text-input text-input-sm" type="text" placeholder=" USD" disabled />
+                  </div>
+                  <button id="btn-apply-affix" class="btn btn-secondary btn-sm btn-full" type="button" disabled>
+                    Apply to Column
+                  </button>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Right Panel: Live Data Sheet & Export Dock -->
+            <section class="glass-panel preview-panel" aria-label="Live Data Preview">
+              <div class="preview-toolbar">
+                <div class="stats-group">
+                  <div class="stat-pill">
+                    <span class="stat-label">Rows</span>
+                    <strong id="stat-rows" class="stat-value">0</strong>
+                  </div>
+                  <div class="stat-pill">
+                    <span class="stat-label">Columns</span>
+                    <strong id="stat-cols" class="stat-value">0</strong>
+                  </div>
+                  <div class="stat-pill stat-pill-emerald">
+                    <span class="stat-label">Dupes Skipped</span>
+                    <strong id="stat-dupes" class="stat-value">0</strong>
+                  </div>
+                </div>
+
+                <div class="preview-controls">
+                  <div class="search-wrap">
+                    <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input id="search-filter" class="search-input" type="search" placeholder="Filter rows..." disabled />
+                    <kbd class="search-kbd" aria-hidden="true">/</kbd>
+                    <button id="btn-clear-search" class="search-clear hidden" type="button" title="Clear search" aria-label="Clear search">&times;</button>
+                  </div>
+                  <button id="btn-dedupe-rows" class="btn btn-secondary btn-sm" type="button" disabled title="Remove duplicate rows across visible columns">
+                    Deduplicate
+                  </button>
+                  <button id="btn-clear-data" class="btn btn-danger-ghost btn-sm" type="button" disabled>
+                    Clear
+                  </button>
+                </div>
+              </div>
+
+              <!-- Data Table Container -->
+              <div class="preview-body">
+                <div id="preview-empty-state" class="empty-state hidden">
+                  <div class="empty-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                      <line x1="3" y1="9" x2="21" y2="9"></line>
+                      <line x1="3" y1="15" x2="21" y2="15"></line>
+                      <line x1="9" y1="9" x2="9" y2="21"></line>
+                    </svg>
+                  </div>
+                  <h3>No table loaded yet</h3>
+                  <p>Press <kbd>Ctrl+V</kbd>, drop a file, or pick a sample above.</p>
+                </div>
+
+                <div id="preview-table-wrap" class="table-wrap">
+                  <table class="data-table">
+                    <thead id="preview-thead"></thead>
+                    <tbody id="preview-tbody"></tbody>
+                  </table>
+                </div>
+
+                <div id="preview-truncation-bar" class="truncation-bar hidden">
+                  <span id="preview-truncation-text"></span>
+                  <button id="btn-show-all-rows" class="btn btn-ghost btn-sm" type="button">Show All Rows</button>
+                </div>
+              </div>
+
+              <!-- Tactile Export Dock -->
+              <div class="export-bar" aria-label="Export Actions">
+                <div class="export-label">
+                  <span class="export-heading">Export Clean Data (Demo: max 5 rows)</span>
+                  <span id="export-meta" class="export-meta">Ready when loaded</span>
+                </div>
+                <div class="export-actions">
+                  <button id="btn-export-csv" class="btn btn-export-csv" type="button" disabled title="RFC-4180 CSV with UTF-8 BOM for Microsoft Excel (Demo exports first 5 rows)">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Download CSV (5 rows)</span>
+                  </button>
+                  <button id="btn-copy-tsv" class="btn btn-secondary" type="button" disabled title="Copy tab-separated rows for Excel, Notion, or Airtable">
+                    Copy TSV
+                  </button>
+                  <button id="btn-export-json" class="btn btn-secondary" type="button" disabled title="Download structured JSON array">
+                    JSON
+                  </button>
+                  <button id="btn-export-md" class="btn btn-secondary" type="button" disabled title="Download Markdown table">
+                    Markdown
+                  </button>
+                </div>
+              </div>
+
+              <!-- Pro Upgrade Strip -->
+              <div class="demo-upgrade-strip">
+                <div class="upgrade-copy">
+                  <strong>Need unlimited rows &amp; offline use?</strong>
+                  <span>Unlock unlimited CSV/TSV/JSON/Markdown exports with a single one-time payment on Gumroad.</span>
+                </div>
+                <a href="https://thongster214.gumroad.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <span>Unlock Unlimited Pro &rarr;</span>
+                </a>
+              </div>
+            </section>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Asymmetric Capabilities Bento with Visual Micro-Diagrams -->
+    <section id="features" class="bento-section" aria-labelledby="features-heading">
+      <div class="section-container">
+        <div class="bento-header">
+          <h2 id="features-heading" class="section-title">Engineered for messy real-world data</h2>
+          <p class="bento-sub">Everything runs locally inside your browser&mdash;fast, private, and instant.</p>
+        </div>
+
+        <div class="bento-asymmetric">
+          <!-- Wide Card 1 (7 cols) -->
+          <article class="bento-card bento-span-7 bento-tint-blue">
+            <div class="bento-copy">
+              <h3>Unpacks merged tables &amp; product grids</h3>
+              <p>Automatically resolves <code>colspan</code> / <code>rowspan</code> headers and repeating e-commerce card layouts while keeping hidden URLs and image links intact.</p>
+            </div>
+            <div class="bento-diagram diag-grid" aria-hidden="true">
+              <div class="diag-merged">Merged Q1&ndash;Q2 Header</div>
+              <div class="diag-split-row">
+                <span>Q1 Revenue</span>
+                <span>Q2 Revenue</span>
+                <span class="diag-accent">Link URL &nearr;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Narrow Card 2 (5 cols) -->
+          <article class="bento-card bento-span-5 bento-tint-emerald">
+            <div class="bento-copy">
+              <h3>Multi-page append, zero dupes</h3>
+              <p>Switch to Append mode to stack Page 1, Page 2, and Page 3 while automatically filtering out repeated rows.</p>
+            </div>
+            <div class="bento-diagram diag-stack" aria-hidden="true">
+              <div class="stack-pill">Page 1 &middot; 24 rows</div>
+              <div class="stack-pill stack-pill-active">+ Page 2 &middot; 4 dupes skipped</div>
+            </div>
+          </article>
+
+          <!-- Narrow Card 3 (5 cols) -->
+          <article class="bento-card bento-span-5 bento-tint-coral">
+            <div class="bento-copy">
+              <h3>Reusable cleanup recipes</h3>
+              <p>Save column renames, hidden fields, and cleaner steps once&mdash;then replay the whole workflow on tomorrow's file in one click.</p>
+            </div>
+            <div class="bento-diagram diag-pipeline" aria-hidden="true">
+              <span>Trim</span>
+              <i>&rarr;</i>
+              <span>Extract Price</span>
+              <i>&rarr;</i>
+              <span class="pipe-amber">Round .99</span>
+            </div>
+          </article>
+
+          <!-- Wide Card 4 (7 cols) -->
+          <article class="bento-card bento-span-7 bento-tint-amber">
+            <div class="bento-copy">
+              <h3>Spreadsheet-ready exports on your device</h3>
+              <p>UTF-8 BOM CSV opens cleanly in Microsoft Excel with zero garbled currency symbols, alongside 1-click TSV clipboard copy, JSON, and Markdown.</p>
+            </div>
+            <div class="bento-diagram diag-formats" aria-hidden="true">
+              <div class="fmt-tile fmt-csv"><strong>.CSV</strong><span>Excel UTF-8</span></div>
+              <div class="fmt-tile fmt-tsv"><strong>TSV</strong><span>Clipboard</span></div>
+              <div class="fmt-tile fmt-json"><strong>.JSON</strong><span>Objects</span></div>
+              <div class="fmt-tile fmt-md"><strong>.MD</strong><span>Docs</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO FAQ & Final Gumroad CTA -->
+    <section id="faq" class="faq-section" aria-labelledby="faq-heading">
+      <div class="section-container">
+        <div class="bento-header">
+          <h2 id="faq-heading" class="section-title">Frequently asked questions</h2>
+          <a href="https://thongster214.gumroad.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            <span>Get Unlimited Offline App &rarr;</span>
+          </a>
+        </div>
+        <div class="faq-grid">
+          <article class="faq-card">
+            <h3>How do I copy a web table to Excel without broken columns?</h3>
+            <p>Select any table or product grid on a webpage, press <kbd>Ctrl+C</kbd>, and press <kbd>Ctrl+V</kbd> inside SnapTable Pro. Merged headers, hidden links, and messy spacing are cleaned automatically.</p>
+          </article>
+          <article class="faq-card">
+            <h3>Can I merge multiple Shopify or supplier CSVs and remove duplicates?</h3>
+            <p>Yes. Switch to <strong>Append &amp; Dedupe</strong> mode and drop multiple <code>.csv</code>, <code>.tsv</code>, <code>.html</code>, or <code>.json</code> files to combine them while automatically skipping duplicate rows.</p>
+          </article>
+          <article class="faq-card">
+            <h3>Is my data uploaded to any server or AI API?</h3>
+            <p>Never. Everything runs 100% locally inside your browser using deterministic logic&mdash;no accounts, no cloud servers, and no AI API keys required.</p>
+          </article>
+          <article class="faq-card">
+            <h3>What is included in the full SnapTable Pro download?</h3>
+            <p>The full version removes the 5-row demo export cap, unlocks unlimited Excel CSV/TSV/JSON/Markdown exports, and runs completely offline by double-clicking <code>index.html</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clean Architectural Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a href="#top" class="footer-brand">
+          <svg viewBox="0 0 256 256" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path fill="#1D4ED8" d="M52 24 H216 L168 72 H72 V112 H128 L80 160 H36 A12 12 0 0 1 24 148 V52 A28 28 0 0 1 52 24 Z" />
+            <path fill="#0284C7" d="M204 232 H40 L88 184 H184 V144 H128 L176 96 H220 A12 12 0 0 1 232 108 V204 A28 28 0 0 1 204 232 Z" />
+          </svg>
+          <span>SnapTable Pro</span>
+        </a>
+        <div class="footer-links">
+          <a href="#how-it-works">How It Works</a>
+          <a href="#workspace">Workspace</a>
+          <a href="#features">Capabilities</a>
+        </div>
+        <p class="footer-note">Local-first browser table studio &middot; Zero uploads required</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Saved Recipes Slide-Over Drawer -->
+  <div id="recipes-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="recipes-drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="recipes-drawer-title">
+    <div class="drawer-header">
+      <div>
+        <h2 id="recipes-drawer-title">Saved Recipes</h2>
+        <p class="drawer-subtitle">Replay column renames &amp; cleaner steps in 1 click</p>
+      </div>
+      <div class="drawer-header-right">
+        <kbd class="kbd-xs" aria-hidden="true">Esc</kbd>
+        <button id="btn-close-recipes" class="icon-btn" type="button" aria-label="Close Saved Recipes">&times;</button>
+      </div>
+    </div>
+
+    <div class="drawer-body">
+      <div class="recipe-save-card">
+        <label for="recipe-name-input" class="field-label">Save Current Workflow</label>
+        <div class="recipe-save-row">
+          <input id="recipe-name-input" class="text-input" type="text" placeholder="e.g. Supplier Catalog Cleanup" maxlength="80" />
+          <button id="btn-save-recipe" class="btn btn-primary btn-sm" type="button">Save</button>
+        </div>
+        <div class="pipeline-preview-box">
+          <div class="pipeline-preview-header">
+            <span>Recorded Steps</span>
+            <button id="btn-clear-pipeline" class="link-btn" type="button">Reset</button>
+          </div>
+          <div id="current-pipeline-summary" class="pipeline-tags">
+            <span class="muted-hint">Rename/hide columns or run cleaners to record steps.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipes-list-header">
+        <h3>Saved Locally</h3>
+        <div class="recipes-io-actions">
+          <button id="btn-export-recipes" class="btn btn-ghost btn-xs" type="button">Export JSON</button>
+          <button id="btn-import-recipes" class="btn btn-ghost btn-xs" type="button">Import JSON</button>
+          <input id="recipes-file-input" type="file" accept=".json,application/json" class="hidden" />
+        </div>
+      </div>
+
+      <div id="recipes-list" class="recipes-list"></div>
+    </div>
+  </aside>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
